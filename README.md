@@ -9,6 +9,19 @@ PWA para iPhone: eliges un vídeo de tu galería, la app saca sus mejores moment
 
 10 por cada minuto de vídeo, redondeando hacia arriba (hasta 1:00 → 10, hasta 2:00 → 20…), con tope de 100 y como máximo una por segundo. La duración se redondea al segundo más cercano.
 
+## Descargar de X
+
+En la pantalla de inicio, **Descargar de X** guarda en Fotos los vídeos, GIFs y fotos de un post de X (Twitter):
+
+1. En X toca Compartir → **Copiar enlace**.
+2. En Genmage toca **Descargar de X** → **Pegar**.
+3. Toca **Descargar** en lo que quieras y después **Guardar vídeo** / **Guardar foto** (en la hoja Compartir elige *Guardar vídeo* o *Guardar imagen*).
+4. Con un vídeo también puedes tocar **Sacar fotos** para pasarlo directamente por Genmage.
+
+Funciona sin servidor: la app consulta las APIs públicas de [FxTwitter](https://github.com/FxEmbed/FxEmbed) (y [vxTwitter](https://github.com/dylanpdx/BetterTwitFix) si la primera falla), y descarga el archivo directamente de los servidores de X. Solo funciona con posts públicos. Instagram no lo permite desde una web, así que no está incluido.
+
+También se puede abrir con el enlace ya puesto: `https://rafita2513.github.io/Genmage/?url=ENLACE_DEL_POST` (útil para un Atajo de iOS).
+
 ## Recorte de bordes negros
 
 En la pantalla de inicio, la casilla **Recortar bordes negros** (activada por defecto) detecta las franjas negras de las grabaciones de pantalla y recorta las fotos a la zona útil. Si el vídeo no tiene franjas, no recorta nada. Desactívala para obtener siempre el fotograma completo.

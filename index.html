@@ -27,7 +27,28 @@
         <input id="crop-toggle" type="checkbox" checked>
         <span>Recortar bordes negros</span>
       </label>
+      <button id="open-x" class="button" type="button">Descargar de X</button>
       <p class="note">El vídeo no sale de tu teléfono.</p>
+    </section>
+
+    <section id="xdl" class="screen" hidden>
+      <header class="bar">
+        <button id="xdl-back" class="button ghost" type="button">← Inicio</button>
+      </header>
+      <div class="hero">
+        <h2>Descargar de X</h2>
+        <p>Pega el enlace de un post con vídeo o fotos.</p>
+      </div>
+      <form id="xdl-form" class="xdl-form">
+        <input id="xdl-url" type="url" inputmode="url" placeholder="https://x.com/…/status/…"
+          autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <div class="xdl-row">
+          <button id="xdl-paste" class="button" type="button">Pegar</button>
+          <button class="button primary" type="submit">Buscar</button>
+        </div>
+      </form>
+      <p id="xdl-status" class="note" role="status"></p>
+      <div id="xdl-list"></div>
     </section>
 
     <section id="processing" class="screen" hidden>

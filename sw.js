@@ -1,5 +1,5 @@
 // Sube CACHE_VERSION cada vez que cambie algún archivo de la app.
-const CACHE_VERSION = 'genmage-v2';
+const CACHE_VERSION = 'genmage-v3';
 const SHELL = [
   './',
   'index.html',
@@ -16,6 +16,8 @@ const SHELL = [
   'src/selectionState.js',
   'src/settings.js',
   'src/share.js',
+  'src/xmedia.js',
+  'src/xscreen.js',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/apple-touch-icon.png',
