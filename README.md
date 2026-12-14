@@ -22,6 +22,16 @@ Funciona sin servidor: la app consulta las APIs públicas de [FxTwitter](https:/
 
 También se puede abrir con el enlace ya puesto: `https://rafita2513.github.io/Genmage/?url=ENLACE_DEL_POST` (útil para un Atajo de iOS).
 
+## Descargar una imagen de un link
+
+En la pantalla de inicio, **Descargar imagen de un link** guarda en Fotos la imagen de un enlace directo (JPG, PNG, GIF, WebP, AVIF o HEIC):
+
+1. Copia la dirección de la imagen misma (no la de la página donde aparece).
+2. Toca **Descargar imagen de un link** → **Pegar**.
+3. Toca **Guardar foto** y en la hoja Compartir elige *Guardar imagen*.
+
+Algunos sitios no permiten que otra web lea sus archivos. En ese caso la app muestra la imagen: manténla pulsada y elige *Guardar en Fotos*.
+
 ## Recorte de bordes negros
 
 En la pantalla de inicio, la casilla **Recortar bordes negros** (activada por defecto) detecta las franjas negras de las grabaciones de pantalla y recorta las fotos a la zona útil. Si el vídeo no tiene franjas, no recorta nada. Desactívala para obtener siempre el fotograma completo.
