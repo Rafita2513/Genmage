@@ -1,5 +1,5 @@
 // Sube CACHE_VERSION cada vez que cambie algún archivo de la app.
-const CACHE_VERSION = 'genmage-v5';
+const CACHE_VERSION = 'genmage-v6';
 const SHELL = [
   './',
   'index.html',
@@ -26,7 +26,10 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.addAll(SHELL)));
+  // cache: 'reload' se salta la caché HTTP del navegador; sin esto, una versión nueva
+  // puede guardar archivos viejos que GitHub Pages deja cachear unos minutos.
+  const fresh = SHELL.map((url) => new Request(url, { cache: 'reload' }));
+  event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.addAll(fresh)));
   self.skipWaiting();
 });
 
