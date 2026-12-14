@@ -5,9 +5,11 @@ import { fileNameFor, saveToPhotos } from './share.js';
 import { renderCarousel, renderFallbackGrid } from './carousel.js';
 import { loadCropSetting, saveCropSetting } from './settings.js';
 import { setupXScreen } from './xscreen.js';
+import { setupImageScreen } from './imagescreen.js';
+import { parseTweetUrl, isInstagramUrl } from './xmedia.js';
 
 const $ = (id) => document.getElementById(id);
-const screens = ['home', 'xdl', 'processing', 'results', 'fallback', 'error'];
+const screens = ['home', 'xdl', 'imgdl', 'processing', 'results', 'fallback', 'error'];
 
 const input = $('video-input');
 const saveButton = $('save');
@@ -109,11 +111,14 @@ async function processVideo(file) {
 
 const xScreen = setupXScreen({ show, onExtractPhotos: processVideo });
 
-// Abrir con ?url=… (por ejemplo desde un Atajo de iOS) va directo a "Descargar de X".
+// Abrir con ?url=… (por ejemplo desde un Atajo de iOS) va directo a la pantalla de descarga.
+const imageScreen = setupImageScreen({ show });
+
 const shared = new URLSearchParams(location.search).get('url');
 if (shared) {
   history.replaceState(null, '', location.pathname);
-  xScreen.open(shared);
+  if (parseTweetUrl(shared) || isInstagramUrl(shared)) xScreen.open(shared);
+  else imageScreen.open(shared);
 }
 
 saveButton.addEventListener('click', async () => {

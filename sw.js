@@ -1,5 +1,5 @@
 // Sube CACHE_VERSION cada vez que cambie algún archivo de la app.
-const CACHE_VERSION = 'genmage-v3';
+const CACHE_VERSION = 'genmage-v4';
 const SHELL = [
   './',
   'index.html',
@@ -10,6 +10,8 @@ const SHELL = [
   'src/carousel.js',
   'src/crop.js',
   'src/frames.js',
+  'src/imagelink.js',
+  'src/imagescreen.js',
   'src/photoCount.js',
   'src/scoring.js',
   'src/selection.js',

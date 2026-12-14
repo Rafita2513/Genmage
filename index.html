@@ -28,6 +28,7 @@
         <span>Recortar bordes negros</span>
       </label>
       <button id="open-x" class="button" type="button">Descargar de X</button>
+      <button id="open-img" class="button" type="button">Descargar imagen de un link</button>
       <p class="note">El vídeo no sale de tu teléfono.</p>
     </section>
 
@@ -49,6 +50,26 @@
       </form>
       <p id="xdl-status" class="note" role="status"></p>
       <div id="xdl-list"></div>
+    </section>
+
+    <section id="imgdl" class="screen" hidden>
+      <header class="bar">
+        <button id="img-back" class="button ghost" type="button">← Inicio</button>
+      </header>
+      <div class="hero">
+        <h2>Descargar imagen</h2>
+        <p>Pega el enlace directo de una imagen.</p>
+      </div>
+      <form id="img-form" class="xdl-form">
+        <input id="img-url" type="url" inputmode="url" placeholder="https://…/foto.jpg"
+          aria-label="Enlace de la imagen" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+        <div class="xdl-row">
+          <button id="img-paste" class="button" type="button">Pegar</button>
+          <button class="button primary" type="submit">Buscar</button>
+        </div>
+      </form>
+      <p id="img-status" class="note" role="status"></p>
+      <div id="img-result"></div>
     </section>
 
     <section id="processing" class="screen" hidden>
