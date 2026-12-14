@@ -116,11 +116,15 @@ progress { width: 100%; height: 10px; accent-color: var(--accent); }
 #xdl, #imgdl { justify-content: flex-start; }
 #xdl .hero, #imgdl .hero { text-align: center; }
 .xdl-form { display: flex; flex-direction: column; gap: 10px; }
+.xdl-form textarea {
+  padding: 12px 14px; border: 1px solid #3f3f46; border-radius: var(--radius); resize: vertical;
+  background: var(--surface); color: var(--text); font: inherit; font-size: 16px; width: 100%;
+}
 .xdl-form input {
   min-height: 48px; padding: 0 14px; border: 1px solid #3f3f46; border-radius: var(--radius);
   background: var(--surface); color: var(--text); font: inherit; font-size: 16px; width: 100%;
 }
-.xdl-form input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.xdl-form input:focus-visible, .xdl-form textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .xdl-row { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
 #xdl-status.error, #img-status.error { color: #fca5a5; }
 #xdl-list, #img-result { display: flex; flex-direction: column; gap: 14px; }
@@ -132,6 +136,8 @@ progress { width: 100%; height: 10px; accent-color: var(--accent); }
   display: block; width: 100%; max-height: 45dvh; object-fit: contain;
   background: #000; border-radius: 10px;
 }
+.xcard .note { overflow-wrap: anywhere; }
+.xcard .note:empty { display: none; }
 .xinfo { display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px; }
 .xinfo span { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
 .xactions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }

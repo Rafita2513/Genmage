@@ -28,7 +28,7 @@
         <span>Recortar bordes negros</span>
       </label>
       <button id="open-x" class="button" type="button">Descargar de X</button>
-      <button id="open-img" class="button" type="button">Descargar imagen de un link</button>
+      <button id="open-img" class="button" type="button">Descargar imágenes de links</button>
       <p class="note">El vídeo no sale de tu teléfono.</p>
     </section>
 
@@ -57,15 +57,15 @@
         <button id="img-back" class="button ghost" type="button">← Inicio</button>
       </header>
       <div class="hero">
-        <h2>Descargar imagen</h2>
-        <p>Pega el enlace directo de una imagen.</p>
+        <h2>Descargar imágenes</h2>
+        <p>Pega uno o varios enlaces directos, uno por línea.</p>
       </div>
       <form id="img-form" class="xdl-form">
-        <input id="img-url" type="url" inputmode="url" placeholder="https://…/foto.jpg"
-          aria-label="Enlace de la imagen" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+        <textarea id="img-url" rows="5" inputmode="url" placeholder="https://…/foto1.jpg&#10;https://…/foto2.png"
+          aria-label="Enlaces de las imágenes" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
         <div class="xdl-row">
           <button id="img-paste" class="button" type="button">Pegar</button>
-          <button class="button primary" type="submit">Buscar</button>
+          <button class="button primary" type="submit">Descargar</button>
         </div>
       </form>
       <p id="img-status" class="note" role="status"></p>

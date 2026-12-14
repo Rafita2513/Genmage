@@ -4,20 +4,32 @@
 import { downloadMedia } from './xmedia.js';
 
 /**
- * Primer enlace web del texto. Los http:// pasan a https:// porque la app
- * se sirve por HTTPS y el navegador bloquea lo demás.
- * @returns {string|null}
+ * Todos los enlaces web del texto, en orden y sin repetidos. Los http:// pasan a https://
+ * porque la app se sirve por HTTPS y el navegador bloquea lo demás.
+ * @returns {string[]}
  */
-export function parseImageUrl(text) {
-  const match = String(text ?? '').match(/https?:\/\/[^\s]+/i);
-  if (!match) return null;
-  try {
-    const url = new URL(match[0]);
-    url.protocol = 'https:';
-    return url.href;
-  } catch {
-    return null;
+export function parseImageUrls(text) {
+  const separated = String(text ?? '').replace(/[,;](?=https?:\/\/)/gi, ' ');
+  const urls = new Set();
+  for (const match of separated.match(/https?:\/\/[^\s]+/gi) ?? []) {
+    try {
+      const url = new URL(match.replace(/[,;]+$/, ''));
+      url.protocol = 'https:';
+      urls.add(url.href);
+    } catch {
+      // Un trozo mal escrito no debe tirar el resto de la lista.
+    }
   }
+  return [...urls];
+}
+
+/** Evita que dos archivos de la lista se llamen igual: `foto.jpg`, `foto-2.jpg`… */
+export function uniqueName(name, used) {
+  const dot = name.lastIndexOf('.');
+  let candidate = name;
+  for (let n = 2; used.has(candidate); n++) candidate = `${name.slice(0, dot)}-${n}${name.slice(dot)}`;
+  used.add(candidate);
+  return candidate;
 }
 
 const ascii = (bytes, from, to) => String.fromCharCode(...bytes.slice(from, to));

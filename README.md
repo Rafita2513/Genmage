@@ -22,15 +22,15 @@ Funciona sin servidor: la app consulta las APIs públicas de [FxTwitter](https:/
 
 También se puede abrir con el enlace ya puesto: `https://rafita2513.github.io/Genmage/?url=ENLACE_DEL_POST` (útil para un Atajo de iOS).
 
-## Descargar una imagen de un link
+## Descargar imágenes de links
 
-En la pantalla de inicio, **Descargar imagen de un link** guarda en Fotos la imagen de un enlace directo (JPG, PNG, GIF, WebP, AVIF o HEIC):
+En la pantalla de inicio, **Descargar imágenes de links** guarda en Fotos las imágenes de una lista de enlaces directos (JPG, PNG, GIF, WebP, AVIF o HEIC), hasta 50 cada vez:
 
-1. Copia la dirección de la imagen misma (no la de la página donde aparece).
-2. Toca **Descargar imagen de un link** → **Pegar**.
-3. Toca **Guardar foto** y en la hoja Compartir elige *Guardar imagen*.
+1. Copia la dirección de cada imagen (no la de la página donde aparece).
+2. Toca **Descargar imágenes de links** y pega los enlaces, uno por línea.
+3. Toca **Descargar**, después **Guardar las fotos** y en la hoja Compartir elige *Guardar imágenes*.
 
-Algunos sitios no permiten que otra web lea sus archivos. En ese caso la app muestra la imagen: manténla pulsada y elige *Guardar en Fotos*.
+Algunos sitios no permiten que otra web lea sus archivos. Esas imágenes se muestran en la lista pero no entran en el botón de guardar: mantén pulsada cada una y elige *Guardar en Fotos*.
 
 ## Recorte de bordes negros
 

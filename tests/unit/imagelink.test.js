@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseImageUrl, sniffImage, imageFileName, fetchImage } from '../../src/imagelink.js';
+import { parseImageUrls, uniqueName, sniffImage, imageFileName, fetchImage } from '../../src/imagelink.js';
 
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10, 0, 0, 0, 0]);
 const response = (bytes) => async () => ({
@@ -9,11 +9,19 @@ const response = (bytes) => async () => ({
   blob: async () => new Blob([bytes]),
 });
 
-test('parseImageUrl saca el enlace y lo pasa a https', () => {
-  assert.equal(parseImageUrl('mira http://a.com/f.jpg ya'), 'https://a.com/f.jpg');
-  assert.equal(parseImageUrl('https://a.com/f?x=1'), 'https://a.com/f?x=1');
-  assert.equal(parseImageUrl('hola'), null);
-  assert.equal(parseImageUrl(''), null);
+test('parseImageUrls saca la lista, sin repetidos y en https', () => {
+  assert.deepEqual(parseImageUrls('1. http://a.com/f.jpg\n2. https://a.com/g.png,https://a.com/f.jpg;'), [
+    'https://a.com/f.jpg',
+    'https://a.com/g.png',
+  ]);
+  assert.deepEqual(parseImageUrls('https://a.com/p?u=https://b.com/x.jpg'), ['https://a.com/p?u=https://b.com/x.jpg']);
+  assert.deepEqual(parseImageUrls('hola'), []);
+  assert.deepEqual(parseImageUrls(''), []);
+});
+
+test('uniqueName no repite nombres', () => {
+  const used = new Set();
+  assert.deepEqual(['a.jpg', 'a.jpg', 'a.jpg'].map((n) => uniqueName(n, used)), ['a.jpg', 'a-2.jpg', 'a-3.jpg']);
 });
 
 test('sniffImage reconoce los formatos y rechaza HTML', () => {
