@@ -1,5 +1,5 @@
 // Sube CACHE_VERSION cada vez que cambie algún archivo de la app.
-const CACHE_VERSION = 'genmage-v4';
+const CACHE_VERSION = 'genmage-v5';
 const SHELL = [
   './',
   'index.html',
